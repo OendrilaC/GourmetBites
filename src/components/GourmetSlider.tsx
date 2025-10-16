@@ -1,62 +1,33 @@
-import React from "react";
-import { Carousel } from "antd";
-import "antd/dist/reset.css"; // AntD reset styles
+import { Check } from "lucide-react";
 
-interface Gourmet {
-  id: string;
-  name: string;
-  img: string;
-}
+export default function WhyUsSection() {
+  const points = [
+    "Fresh & High-Quality Ingredients",
+    "Expertly Crafted Gourmet Dishes",
+    "Fast & Reliable Delivery",
+    "Exceptional Customer Service",
+  ];
 
-const gourmets: Gourmet[] = [
-  {
-    id: "g1",
-    name: "Truffle Delight",
-    img: "https://images.unsplash.com/photo-1603077430621-0a1f7aeb6b1b?auto=format&fit=crop&w=400&q=80",
-  },
-  {
-    id: "g2",
-    name: "Cheese Platter",
-    img: "https://images.unsplash.com/photo-1622470434383-7c63523f1081?auto=format&fit=crop&w=400&q=80",
-  },
-  {
-    id: "g3",
-    name: "Exotic Sushi",
-    img: "https://images.unsplash.com/photo-1617196032388-36d26f0f28bb?auto=format&fit=crop&w=400&q=80",
-  },
-  {
-    id: "g4",
-    name: "Luxury Chocolate",
-    img: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=400&q=80",
-  },
-];
-
-export default function GourmetSlider() {
   return (
-    <div className="relative mt-12 flex flex-col items-center">
-      <Carousel
-        autoplay
-        autoplaySpeed={20000} // 20 seconds
-        dots={true}
-        draggable
-        className="w-80 h-60 rounded-lg overflow-hidden">
-        {gourmets.map((gourmet) => (
-          <div key={gourmet.id} className="flex justify-center">
-            <img
-              src={gourmet.img}
-              alt={gourmet.name}
-              className="w-full h-60 object-cover rounded-lg"
-            />
+    <section id="why-us" className="py-10 px-6 lg:px-20">
+      <div className="max-w-5xl mx-auto text-center mb-12">
+        <h2 className="text-4xl lg:text-5xl font-bold font-irish text-[#88EC80] mb-4">
+          Why <span className="text-[#D0C66F]">Choose Us</span>
+        </h2>
+        <p className="text-white/70 text-lg">
+          Discover what makes GourmetBITES the perfect choice for your gourmet
+          cravings.
+        </p>
+      </div>
+
+      <div className="max-w-3xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-8">
+        {points.map((point, idx) => (
+          <div key={idx} className="flex items-start gap-4">
+            <Check className="w-6 h-6 text-[#88EC80] mt-1 flex-shrink-0" />
+            <p className="text-white font-semibold text-lg">{point}</p>
           </div>
         ))}
-      </Carousel>
-      <p className="text-white mt-4 text-lg text-center">
-        {gourmets.map((gourmet) => (
-          <span key={gourmet.id} className="hidden">
-            {gourmet.name}
-          </span>
-        ))}
-      </p>
-    </div>
+      </div>
+    </section>
   );
 }

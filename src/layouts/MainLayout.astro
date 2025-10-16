@@ -1,5 +1,6 @@
 ---
 import Navbar from "../components/Navbar.tsx";
+import Footer from "../components/Footer";
 import '../styles/global.css' 
 ---
 
@@ -7,15 +8,16 @@ import '../styles/global.css'
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FRUITFIZZ</title>
+    <title>GourmetBITES</title>
 	<link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Irish+Grover&display=swap" rel="stylesheet">
   </head>
-  <body class="bg-black">
+  <body class="bg-black font-irish text-white">
     <Navbar client:load /> 
-    <main class="pt-16">
+    <main class="py-16">
     <slot />
     </main>
+    <Footer client:load />
   </body>
 </html>

@@ -4,18 +4,16 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <nav className="bg-black shadow-md fixed w-full z-10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+    <nav className="bg-black shadow fixed w-full z-10">
+      <div className="px-4 sm:px-6 lg:px-8 py-4">
         <div className="flex justify-between h-16 items-center">
           <div className="flex-shrink-0">
-            <a
-              href="/"
-              className="text-2xl font-bold text-[#88EC80] font-irish">
+            <a href="/" className="text-2xl font-bold text-[#88EC80] ">
               Gourmet<span className="text-[#D0C66F]">BITES</span>
             </a>
           </div>
 
-          <div className="hidden md:flex space-x-18 font-semibold text-white">
+          <div className="hidden lg:flex space-x-18 font-semibold text-white">
             <a href="#home" className="hover-underline">
               Home
             </a>
@@ -28,12 +26,13 @@ export default function Navbar() {
             <a href="#contact" className="hover-underline">
               Contact Us
             </a>
+            <a href="#customOrder" className="hover-underline">
+              Custom Order
+            </a>
           </div>
 
-          <div className="md:hidden">
-            <button
-              onClick={() => setIsOpen(!isOpen)}
-              className="text-gray-700 hover:text-indigo-600 focus:outline-none">
+          <div className="lg:hidden">
+            <button onClick={() => setIsOpen(!isOpen)}>
               {isOpen ? (
                 <svg
                   className="w-6 h-6"
@@ -67,26 +66,36 @@ export default function Navbar() {
       </div>
 
       {isOpen && (
-        <div className="md:hidden bg-white shadow-md">
+        <div className="lg:hidden bg-black shadow-md flex flex-col space-y-2 px-4 pb-4 text-white font-semibold w-fit text-center mx-auto">
           <a
             href="#home"
-            className="block px-4 py-2 text-gray-700 hover:bg-indigo-50">
+            className="px-4 py-2 hover-underline"
+            onClick={() => setIsOpen(false)}>
             Home
           </a>
           <a
             href="#about"
-            className="block px-4 py-2 text-gray-700 hover:bg-indigo-50">
+            className=" px-4 py-2 hover-underline"
+            onClick={() => setIsOpen(false)}>
             About
           </a>
           <a
             href="#services"
-            className="block px-4 py-2 text-gray-700 hover:bg-indigo-50">
+            className="px-4 py-2 hover-underline"
+            onClick={() => setIsOpen(false)}>
             Services
           </a>
           <a
             href="#contact"
-            className="block px-4 py-2 text-gray-700 hover:bg-indigo-50">
+            className="px-4 py-2 hover-underline"
+            onClick={() => setIsOpen(false)}>
             Contact
+          </a>
+          <a
+            href="#customOrder"
+            className="px-4 py-2 hover-underline"
+            onClick={() => setIsOpen(false)}>
+            Custom Order
           </a>
         </div>
       )}

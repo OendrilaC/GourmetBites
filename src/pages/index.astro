@@ -1,29 +1,40 @@
 ---
 import MainLayout from "../layouts/MainLayout.astro";
-import HomeSectionHeading from "../components/HomeSectionHeading.tsx" ;
+import HomeSectionHeading from "../components/HomeSectionHeading.tsx";
 import GourmetSlider from "../components/GourmetSlider.tsx";
+import AboutGourmets from "../components/AboutGourmets.tsx";
+import ShopSection from "../components/ShopSection.tsx";
+import ContactUsSection from "../components/ContactUsSection.tsx";
 ---
 
 <MainLayout>
+  <section id="home" class="h-full lg:h-screen parallax-bg text-white scroll-mt-20">
+    <div
+      class="flex flex-wrap items-center justify-between gap-6 max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 py-4 h-full">
+      <div class="max-w-xl sm:max-w-2xl lg:max-w-3xl xl:max-w-[410px]">
+        <HomeSectionHeading client:load />
+      </div>
+      <div class="max-w-xl sm:max-w-2xl lg:max-w-3xl xl:max-w-[410px]">
+        <GourmetSlider client:load />
+      </div>
+    </div>
+  </section>
 
   <section
-  id="home"
-  class="h-screen bg-black flex flex-wrap items-center justify-between max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4"
->
-  <div class="max-w-xl sm:max-w-2xl lg:max-w-3xl xl:max-w-[410px]">
-    <HomeSectionHeading client:load />
-  </div>
-     <GourmetSlider client:load />
-</section>
-  <section id="about" class="h-screen flex items-center justify-center bg-green-50">
-    <h1 class="text-4xl font-bold">About Section</h1>
+    id="about"
+    class="h-screen flex items-center justify-center bg-black text-white font-irish scroll-mt-20">
+      <AboutGourmets client:load />
   </section>
 
-  <section id="services" class="h-screen flex items-center justify-center bg-yellow-50">
-    <h1 class="text-4xl font-bold">Services Section</h1>
+  <section
+    id="services"
+    class="h-screen flex items-center justify-center bg-black font-irish text-white scroll-mt-20">
+    <ShopSection client:load />
   </section>
 
-  <section id="contact" class="h-screen flex items-center justify-center bg-pink-50">
-    <h1 class="text-4xl font-bold">Contact Section</h1>
+  <section
+    id="contact"
+    class="h-screen flex items-center justify-center bg-black font-irish text-white scroll-mt-20">
+    <ContactUsSection client:load />
   </section>
 </MainLayout>
